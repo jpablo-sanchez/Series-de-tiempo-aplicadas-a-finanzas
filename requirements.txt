@@ -1,0 +1,8 @@
+jupyter-book>=2.0.0
+ipykernel
+numpy
+pandas
+matplotlib
+scipy
+statsmodels>=0.14
+arch>=7.0

@@ -1,0 +1,70 @@
+# See https://jupyterbook.org/v2 for documentation:
+version: 1
+
+project:
+  title: "Series de Tiempo Aplicadas. Una visión para Finanzas."
+  short_title: "SeriesFinanzas"
+  description: "Guía práctica en español sobre series de tiempo con enfoque en Finanzas. Autoría del Mtro. Pablo Sánchez (Universidad de Guadalajara). Repositorio desarrollado con asistencia de IA."
+  github: https://github.com/jpablo-sanchez/Series-de-tiempo-aplicadas-a-finanzas
+  bibliography:
+    - references.bib
+  authors:
+    - name: "Mtro. Pablo Sánchez"
+      affiliations:
+        - udg
+  affiliations:
+    - id: udg
+      name: "Universidad de Guadalajara"
+      department: "Centro Universitario de Guadalajara"
+  toc:
+    - file: index.md
+    - title: Material preliminar
+      children:
+        - file: preliminar/prefacio.md
+        - file: preliminar/como-usar-este-libro.md
+        - file: preliminar/datos-y-software.md
+    - file: introduccion.md
+    - title: Parte I. Fundamentos y diagnóstico de series financieras
+      children:
+        - file: parte-1/cap-01-naturaleza-series-financieras.md
+        - file: parte-1/cap-02-no-estacionariedad-quiebres.md
+        - file: parte-1/cap-03-preparacion-de-datos.md
+        - file: parte-1/cap-04-acf-pacf.md
+        - file: parte-1/cap-05-atipicos-episodios.md
+        - file: parte-1/cap-06-aplicacion-financiera-1.ipynb
+    - title: Parte II. Pronóstico con ARIMA y ETS
+      children:
+        - file: parte-2/cap-07-arima-sarima.md
+        - file: parte-2/cap-08-diagnostico-residuales.md
+        - file: parte-2/cap-09-modelos-ets.md
+        - file: parte-2/cap-10-validacion-evaluacion.md
+        - file: parte-2/cap-11-recomendaciones-uso.md
+        - file: parte-2/cap-12-aplicacion-financiera-2.ipynb
+    - title: Parte III. Volatilidad y alertas
+      children:
+        - file: parte-3/cap-13-volatilidad-historica.md
+        - file: parte-3/cap-14-episodios-ewma.md
+        - file: parte-3/cap-15-garch-formulacion.md
+        - file: parte-3/cap-16-garch-reglas-limites.md
+        - file: parte-3/cap-17-reglas-de-alerta.md
+        - file: parte-3/cap-18-aplicacion-financiera-3.ipynb
+    - title: Parte IV. Integración y comunicación para la decisión
+      children:
+        - file: parte-4/cap-19-seleccion-modelo-final.md
+        - file: parte-4/cap-20-buenas-practicas-reporte.md
+        - file: parte-4/cap-21-presentacion-comite.md
+        - file: parte-4/cap-22-aplicacion-financiera-4.ipynb
+    - title: Apéndices
+      children:
+        - file: apendices/a-notacion.md
+        - file: apendices/b-entorno-python.md
+        - file: apendices/c-descripcion-datos.md
+        - file: apendices/d-glosario.md
+        - file: apendices/e-soluciones-ejercicios.md
+        - file: apendices/f-lecturas-opcionales.md
+
+site:
+  template: book-theme
+  options:
+    folders: true
+    favicon: figuras/favicon.png
