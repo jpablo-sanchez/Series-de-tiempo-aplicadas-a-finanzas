@@ -4,7 +4,7 @@ version: 1
 project:
   title: "Series de Tiempo Aplicadas. Una visión para Finanzas."
   short_title: "SeriesFinanzas"
-  description: "Guía práctica en español sobre series de tiempo con enfoque en Finanzas. Autoría del Mtro. Pablo Sánchez (Universidad de Guadalajara). Repositorio desarrollado con asistencia de IA."
+  description: "Guía práctica en español sobre series de tiempo con enfoque en Finanzas. Autoría del Mtro. Pablo Sánchez (Universidad de Guadalajara)."
   github: https://github.com/jpablo-sanchez/Series-de-tiempo-aplicadas-a-finanzas
   bibliography:
     - references.bib

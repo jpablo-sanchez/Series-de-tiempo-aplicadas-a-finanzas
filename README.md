@@ -2,11 +2,7 @@
 
 **Autor:** Mtro. Pablo Sánchez, Centro Universitario de Guadalajara, Universidad de Guadalajara
 
-Libro interactivo en español sobre **series de tiempo** con enfoque en **Finanzas**, construido con [Jupyter Book v2](https://jupyterbook.org) (motor MyST). Sigue la línea editorial de [*Machine Learning Causal*](https://github.com/rvgomezdiaz/mlcausal), del Dr. Raúl Vladimir Gómez Díaz.
-
-## Declaración de asistencia de IA
-
-Este repositorio y su estructura editorial son desarrollados con **asistencia de inteligencia artificial**, bajo la dirección académica, autoría, revisión y responsabilidad del Mtro. Pablo Sánchez.
+Libro interactivo en español sobre **series de tiempo** con enfoque en **Finanzas**, construido con [Jupyter Book v2](https://jupyterbook.org) (motor MyST).
 
 ## Estructura del proyecto
 
@@ -28,30 +24,22 @@ Series-de-tiempo-aplicadas-a-finanzas/
 └── figuras/                       # Figuras de los capítulos y el código que las genera
 ```
 
-## Uso local
+## Trabajar en tu computadora
 
-1. Crea y activa un entorno virtual (Python 3.12 recomendado; Jupyter Book v2 requiere Node.js):
+Hacen falta Python 3.12 o posterior y Node.js.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+jupyter book start                      # vista previa mientras editas
+jupyter book build --html --execute     # versión final, con los cuadernos ejecutados
 ```
 
-2. Inicia el servidor de vista previa local:
+## Publicación
 
-```bash
-jupyter book start
-```
+Cada cambio en `main` se compila y se publica solo en <https://jpablo-sanchez.github.io/Series-de-tiempo-aplicadas-a-finanzas/>.
 
-3. Compila el sitio HTML ejecutando los notebooks:
+---
 
-```bash
-jupyter book build --html --execute
-```
-
-## Publicación en GitHub Pages
-
-1. En GitHub, ve a **Settings → Pages**.
-2. En **Build and deployment → Source**, selecciona **GitHub Actions**.
-3. Cada `push` a `main` compilará el libro y lo publicará en `https://jpablo-sanchez.github.io/Series-de-tiempo-aplicadas-a-finanzas/`.
+<sub>Contenidos basados en las clases impartidas por el autor. Estructura, redacción y código elaborados con asistencia de inteligencia artificial.</sub>

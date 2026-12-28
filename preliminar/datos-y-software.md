@@ -4,113 +4,59 @@ title: "Datos y software"
 
 # Datos y software
 
-Este capítulo explica con qué se trabaja en el libro: dónde se ejecuta el código, qué bibliotecas de Python se usan, cómo comprobar que todo funciona y de dónde provienen los datos.
+Los cuadernos corren en Google Colab, así que alcanza con un navegador, internet y una cuenta de Google. Si prefieres tu propia computadora, sigue el [apéndice B](../apendices/b-entorno-python.md).
 
-**Todo el código del libro se puede ejecutar en Google Colab.** No hay que instalar Python ni programas en la computadora. Quien prefiera trabajar de manera local encuentra las instrucciones en el [apéndice B](../apendices/b-entorno-python.md).
+## Tu primera sesión
 
-## Qué necesitas
+1. Entra al [capítulo 6](../parte-1/cap-06-aplicacion-financiera-1.ipynb) y sigue el enlace a Colab.
+2. Antes de tocar nada, crea tu copia desde el menú **Archivo**. El original es de solo lectura y lo que escribas en él se pierde.
+3. Corre las celdas de arriba hacia abajo con `Shift + Enter`. Saltarse una suele ser la causa de los errores.
 
-- **Un navegador web** y **una cuenta de Google**.
-- **Conexión a internet** mientras trabajas en los cuadernos.
+Colab apaga la sesión si la dejas quieta un rato. Tu cuaderno sigue ahí, pero las variables no: hay que correrlo otra vez desde arriba.
 
-## Las bibliotecas de Python del libro
+## Con qué se calcula
 
-| Biblioteca | Para qué se usa en el libro | Dónde aparece |
-|---|---|---|
-| **pandas** | Cargar, ordenar y transformar las series | Todos los cuadernos |
-| **NumPy** | Logaritmos, raíces y operaciones numéricas | Todos los cuadernos |
-| **Matplotlib** | Gráficas | Todos los cuadernos |
-| **statsmodels** | ACF, PACF, ADF, ARIMA, ETS y Ljung-Box | Partes I, II y IV |
-| **arch** | GARCH y volatilidad condicional | Partes III y IV |
+- **`pandas`** y **`numpy`** leen las series, las ordenan por fecha y las transforman.
+- **`matplotlib`** dibuja las gráficas.
+- **`statsmodels`** contiene las pruebas de diagnóstico y los modelos ARIMA y ETS.
+- **`arch`** estima los modelos GARCH. Es la única que Colab no trae; los capítulos 18 y 22 la instalan por su cuenta.
 
-Una idea ayuda a ubicarlas. **statsmodels** pronostica el *nivel* de una serie y **arch** pronostica la *intensidad* de sus movimientos.
+Los resultados publicados se obtuvieron en diciembre de 2026 con numpy 2.5, pandas 3.1, matplotlib 3.11, statsmodels 0.15 y arch 9.0. Con otras versiones puede moverse algún decimal.
 
-## Cómo abrir y trabajar un cuaderno en Colab
+## Una prueba rápida
 
-1. **Abre el cuaderno** con el enlace que aparece al inicio de cada *Aplicación Financiera*.
-2. **Haz tu propia copia** con *Archivo → Guardar una copia en Drive*. Los cambios sobre el original no se guardan.
-3. **Ejecuta las celdas en orden** con `Shift + Enter`, o todas con *Entorno de ejecución → Ejecutar todas*.
-4. **Ten presente que la sesión es temporal.** Si se desconecta por inactividad, vuelve a ejecutar desde la primera celda.
-
-Colab ya trae todas las bibliotecas del libro, salvo **arch**. Los cuadernos que la usan la instalan solos en una de sus primeras celdas.
-
-## Verificar que todo funciona
-
-Este código simula una serie con un coeficiente autorregresivo de **0.6** y comprueba que el modelo lo recupera:
+La celda siguiente fabrica una serie en la que cada valor conserva 60 % del anterior y le pide a un modelo que lo descubra:
 
 ```python
 import numpy as np
-import pandas as pd
-import statsmodels
 from statsmodels.tsa.arima.model import ARIMA
 
-print("pandas", pd.__version__, "| statsmodels", statsmodels.__version__)
+azar = np.random.default_rng(2026)
+serie = [0.0]
+for sorpresa in azar.normal(size=2000):
+    serie.append(0.6 * serie[-1] + sorpresa)
 
-rng = np.random.default_rng(2026)
-e = rng.normal(size=2000)
-y = np.zeros(2000)
-for t in range(1, 2000):
-    y[t] = 0.6 * y[t - 1] + e[t]
-
-ajuste = ARIMA(y, order=(1, 0, 0)).fit()
-print("Coeficiente estimado:", round(ajuste.params[1], 2))
-print("Entorno listo.")
+modelo = ARIMA(serie, order=(1, 0, 0)).fit()
+print(f"Memoria estimada: {modelo.params[1]:.2f}")
 ```
 
-Si el coeficiente queda cerca de 0.6, el entorno está listo.
+Un resultado cercano a 0.60 indica que todo está en orden. De paso, es una muestra de cómo se pone a prueba un método: con datos cuya respuesta ya se conoce.
 
-El libro se verificó en diciembre de 2026 con estas versiones:
+## Las dos series del libro
 
-| Biblioteca | Versión |
+**Ventas mensuales de una armadora ficticia**, de 2018 a 2025. Crecen, repiten una temporada y tienen un pico en diciembre. Se usan en el capítulo 12.
+
+**Tipo de cambio diario ficticio**, de 2016 a 2025. Alterna épocas tranquilas y agitadas, con una crisis en 2020. Se usa en los capítulos 6, 18 y 22.
+
+Ambas son **simuladas**. Se construyeron para que los patrones se distingan bien y para que todo el mundo llegue a los mismos números, así que nada de lo que se concluya sobre ellas describe a una empresa o a un mercado real. Los cuadernos las descargan solos; el [apéndice C](../apendices/c-descripcion-datos.md) explica cómo se generaron y dónde conseguir series reales para tus trabajos.
+
+En el código, `precio` y `ventas` son las series originales, `rend` es el rendimiento diario en porcentaje, `train` y `test` separan entrenamiento y prueba, y `z` dice cuántas desviaciones estándar se movió un día.
+
+## Cuando algo falla
+
+| Lo que ves | Qué hacer |
 |---|---|
-| NumPy | 2.5 |
-| pandas | 3.1 |
-| Matplotlib | 3.11 |
-| statsmodels | 0.15 |
-| arch | 9.0 |
-
-Con otras versiones, los resultados pueden cambiar ligeramente en los últimos decimales.
-
-## Los datos del libro
-
-Los datos siguen cuatro principios:
-
-1. **Los mismos datos reaparecen.** El tipo de cambio que se diagnostica en el capítulo 6 es el que se presenta al comité en el capítulo 22.
-2. **Son simulados y de proceso conocido.** Así se puede comprobar si un método encuentra lo que de verdad hay en la serie. Las conclusiones sobre estos datos no describen a ningún mercado ni empresa real.
-3. **Nada que subir a mano.** Cada cuaderno lee las bases desde el repositorio del libro.
-4. **Sin datos personales ni confidenciales.**
-
-| Aplicación | Base | Escenario |
-|---|---|---|
-| **I** (cap. 6) | Tipo de cambio diario | Diagnóstico antes de modelar |
-| **II** (cap. 12) | Ventas mensuales | Comparación de ARIMA y ETS para planear inventario |
-| **III** (cap. 18) | Tipo de cambio diario | Volatilidad, GARCH y semáforo para una tesorería |
-| **IV** (cap. 22) | Tipo de cambio diario | Recomendación para el comité de una empresa que paga en dólares |
-
-El [apéndice C](../apendices/c-descripcion-datos.md) describe cada base y explica cómo trabajar con datos reales del Banco de México, el INEGI o Yahoo Finanzas.
-
-### Cómo se nombran las variables
-
-| Nombre | Qué representa |
-|---|---|
-| `precio`, `ventas` | La serie en su nivel original |
-| `rend` | Rendimiento logarítmico diario, en porcentaje |
-| `train`, `test` | Muestras de entrenamiento y de prueba |
-| `resid` | Residuales del modelo |
-| `sigma` | Volatilidad estimada o pronosticada |
-| `z` | Movimiento estandarizado: cuántas σ se movió la serie |
-
-## Problemas frecuentes
-
-| Problema | Causa probable y solución |
-|---|---|
-| `ModuleNotFoundError: No module named 'arch'` | Falta ejecutar la celda de instalación |
-| Las variables «desaparecieron» | La sesión se desconectó. Ejecuta desde la primera celda |
-| Un resultado difiere en los últimos decimales | Es normal si las versiones son distintas |
-| `ConvergenceWarning` | El modelo no encontró una solución estable. Revisa la escala de los datos y los órdenes |
-| Perdí mis cambios | Trabajaste sobre el original. Guarda antes una copia en Drive |
-
-```{admonition} Declaración de asistencia de IA
-:class: note
-Este libro y su repositorio son elaborados con **asistencia de inteligencia artificial**, bajo la autoría, dirección académica, revisión y responsabilidad del Mtro. Pablo Sánchez (Universidad de Guadalajara).
-```
+| `NameError` o una variable que no existe | Volver a correr el cuaderno desde la primera celda |
+| No encuentra el módulo `arch` | Ejecutar la celda que lo instala |
+| `ConvergenceWarning` | Revisar la escala de los datos o probar un modelo más sencillo |
+| Las fechas salen desordenadas en la gráfica | Convertir la columna a fecha y ordenar el índice |

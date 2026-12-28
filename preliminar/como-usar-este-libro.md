@@ -4,107 +4,64 @@ title: "Cómo usar este libro"
 
 # Cómo usar este libro
 
-Este libro enseña a diagnosticar, pronosticar y vigilar series financieras, y a explicar los resultados. Se puede recorrer de dos maneras: como texto principal de un **curso de 80 horas** o por **autoestudio**. El software y los datos se describen en el capítulo siguiente, [Datos y software](datos-y-software.md).
+Puedes leerlo de corrido, seguirlo como texto de clase o abrirlo solo cuando necesites resolver algo. Esta página te ayuda a escoger.
 
-## Para quién es este libro
+## Lo que conviene saber antes
 
-Está pensado para estudiantes y profesionales de finanzas, economía y negocios. Se recomienda llegar con tres conocimientos básicos:
+Basta con manejar logaritmos, media y desviación estándar, haber visto alguna vez una prueba de hipótesis y no asustarse con unas líneas de Python. No se pide cálculo ni haber trabajado antes con series de tiempo.
 
-- álgebra elemental y logaritmos,
-- media, desviación estándar y la idea de una prueba de hipótesis,
-- nociones de programación en Python.
+Si algún símbolo o palabra se atora, el [apéndice A](../apendices/a-notacion.md) reúne la notación y el [apéndice D](../apendices/d-glosario.md) el vocabulario en español e inglés.
 
-No se necesita cálculo ni experiencia previa con series de tiempo. Tampoco hay que instalar nada: **todo el código se puede ejecutar en Google Colab**.
+## Las cuatro partes
 
-Es un libro **introductorio**. Deja fuera, deliberadamente, los modelos multivariados (VAR y cointegración), la volatilidad estocástica, los procesos en tiempo continuo y el aprendizaje profundo. El [apéndice F](../apendices/f-lecturas-opcionales.md) indica por dónde seguir.
+- **Parte I. Fundamentos y diagnóstico (capítulos 1 a 6).** Mirar una serie, transformarla y decidir qué se le puede pedir.
+- **Parte II. Pronóstico con ARIMA y ETS (capítulos 7 a 12).** Construir dos familias de modelos y ponerlas a competir con datos que no vieron.
+- **Parte III. Volatilidad y alertas (capítulos 13 a 18).** Medir el riesgo, estimar un GARCH y volverlo un semáforo.
+- **Parte IV. Integración y comunicación (capítulos 19 a 22).** Escoger el modelo final y defenderlo frente a un comité.
 
-## Cómo está organizado el libro
+El último capítulo de cada parte es un cuaderno de *Aplicación Financiera*: ahí se juntan los datos, el código y las conclusiones.
 
-| Parte | Capítulos | Qué se aprende | Cierre |
-|---|---|---|---|
-| Introducción | | Por qué pronosticar es ayudar a decidir | |
-| **I. Fundamentos y diagnóstico** | 1 a 6 | Reconocer los rasgos de una serie, transformarla, dividirla y diagnosticarla | Aplicación Financiera I (cap. 6) |
-| **II. Pronóstico con ARIMA y ETS** | 7 a 12 | Construir modelos, revisar sus residuales y compararlos fuera de muestra | Aplicación Financiera II (cap. 12) |
-| **III. Volatilidad y alertas** | 13 a 18 | Medir el riesgo, estimar un GARCH y convertirlo en un semáforo | Aplicación Financiera III (cap. 18) |
-| **IV. Integración y comunicación** | 19 a 22 | Elegir el modelo final, escribir el informe y presentarlo a un comité | Aplicación Financiera IV (cap. 22) |
-| **Apéndices** | A a F | Notación, entorno, datos, glosario, soluciones y lecturas | |
+## Por dónde empezar
 
-## Cómo está escrito un capítulo
+| Tu situación | Un buen camino |
+|---|---|
+| Es mi primer curso del tema | Del capítulo 1 al 22, sin saltos |
+| Ya sé leer una ACF y diferenciar una serie | Corre el cuaderno del capítulo 6; si no te sorprende nada, pasa al 7 |
+| Trabajo en riesgos o tesorería | Capítulos 2 y 3, luego los seis de la Parte III |
+| Presento la próxima semana | Capítulos 10 y 11 para no prometer de más, y luego la Parte IV |
 
-Los capítulos comparten una misma estructura:
+Dos dependencias que vale la pena respetar: el GARCH del capítulo 15 se entiende mejor después de la EWMA del 14, y ningún modelo de la Parte II debería usarse sin el capítulo 10.
 
-1. **Una pregunta financiera** que motiva el tema.
-2. **La intuición**, antes que el formalismo.
-3. **La formalización mínima**, con pocas ecuaciones.
-4. **Ejemplos** en contextos financieros.
-5. **Un recuadro** que advierte cuándo no usar la herramienta, o qué error evitar.
-6. **Un resumen** de las ideas principales.
-7. **Ejercicios** y **lecturas recomendadas**.
+## Si lo usas en clase
 
-Los capítulos incluyen fragmentos cortos de código para ver cómo se escribe cada idea. El trabajo completo, con datos y resultados, está en los **cuadernos de cierre**: las cuatro *Aplicaciones Financieras*.
+El libro cubre las cuatro unidades de la materia *Series de tiempo aplicadas a las finanzas*, que suma 40 horas de teoría y 40 de práctica. El calendario es una propuesta para un ciclo de 20 semanas.
 
-## Ruta 1: curso de 80 horas
-
-El curso combina 40 horas de teoría y 40 de práctica. Cada parte del libro corresponde a una unidad del programa y termina con una entrega. La distribución por semanas es una propuesta para un ciclo de 20 semanas.
-
-| Unidad | Semanas | Se lee | Se entrega | Valor |
+| Unidad | Semanas | Capítulos | Entrega | Peso |
 |---|---|---|---|---|
-| **1. Fundamentos y diagnóstico** | 1 a 4 | Caps. 1 a 6 | Informe de diagnóstico de un índice o tipo de cambio | 20 % |
-| **2. Pronóstico con ARIMA/ETS** | 5 a 12 | Caps. 7 a 12 | Reporte comparativo de pronósticos con métricas y recomendación | 30 % |
-| **3. Volatilidad y alertas** | 13 a 16 | Caps. 13 a 18 | Nota ejecutiva con umbrales y alertas | 20 % |
-| **4. Integración y comunicación** | 17 a 20 | Caps. 19 a 22 | Presentación de 5 a 7 minutos y anexo técnico | 20 % |
-| Todo el curso | 1 a 20 | | Participación y entregables breves | 10 % |
+| 1 | 1 a 4 | 1 a 6 | Informe de diagnóstico de un índice o tipo de cambio | 20 % |
+| 2 | 5 a 12 | 7 a 12 | Reporte que compara ARIMA y ETS, con recomendación | 30 % |
+| 3 | 13 a 16 | 13 a 18 | Nota ejecutiva con umbrales y alertas | 20 % |
+| 4 | 17 a 20 | 19 a 22 | Presentación de 5 a 7 minutos con anexo técnico | 20 % |
 
-En una sesión de **teoría** se llega habiendo leído el capítulo. En una sesión de **práctica** se abre el cuaderno de cierre de la parte y se trabaja la sección correspondiente.
+El 10 % restante corresponde a la participación y a los entregables breves.
 
-## Ruta 2: autoestudio
+Las cuatro entregas funcionan mejor si todas usan la misma serie. Así, al final del curso cada estudiante tiene un análisis completo y no cuatro tareas sueltas.
 
-| Si… | Entonces… |
-|---|---|
-| Quieres una formación completa | Lee en orden y ejecuta los cuatro cuadernos |
-| Ya sabes diagnosticar una serie | Ejecuta el cuaderno del capítulo 6 como autoevaluación y empieza en el capítulo 7 |
-| Solo te interesa el riesgo | Lee los capítulos 2 y 3 y después la Parte III completa |
-| Tienes que presentar un análisis pronto | Lee los capítulos 10 y 11 y después la Parte IV |
+## Cómo sacarle jugo a cada capítulo
 
-Estas son las lecturas previas de cada capítulo:
+Todos abren con una situación de empresa y cierran con ejercicios. Entre una cosa y otra hay una explicación en palabras, las fórmulas indispensables, un ejemplo con números y una advertencia sobre cuándo desconfiar de la herramienta.
 
-| Capítulo | Conviene haber leído antes |
-|---|---|
-| 1 a 5 | La introducción; se leen en orden |
-| 7 y 8 | Capítulos 3 y 4 |
-| 9 | Capítulos 1 y 3 |
-| 10 y 11 | Capítulos 7 a 9 |
-| 13 y 14 | Capítulos 2 y 3 |
-| 15 a 17 | Capítulos 4, 13 y 14 |
-| 19 a 21 | Capítulos 10, 11 y 17 |
-| Cuadernos de cierre | Los capítulos de su parte |
+Una forma de estudiar que da resultado:
 
-## El proyecto integrador
+- Contesta la pregunta inicial con tu intuición antes de seguir leyendo.
+- Haz a mano la cuenta del ejemplo, aunque sea una vez.
+- En el cuaderno, mueve una sola cosa y anota qué esperabas que pasara y qué pasó.
+- Intenta los ejercicios antes de abrir el [apéndice E](../apendices/e-soluciones-ejercicios.md).
 
-El libro se puede organizar alrededor de un **único proyecto** con una serie elegida por el lector:
+## Detalles de escritura
 
-1. **Diagnóstico** de la serie y de sus riesgos (cap. 6).
-2. **Pronóstico** con dos familias de modelos y una prueba honesta (cap. 12).
-3. **Volatilidad y alertas** con umbrales y responsables (cap. 18).
-4. **Recomendación** en una página, con presentación y anexo técnico (cap. 22).
+Los números usan punto decimal y coma para los miles: 1,250.75. Las palabras en inglés van en cursiva y solo aparecen cuando así se encuentran en los programas o en la literatura. Las obras citadas se listan al pie de cada página.
 
-## Cómo practicar
+## Lo que quedó fuera
 
-1. Lee primero los capítulos teóricos.
-2. Abre en Colab el cuaderno de cierre, guarda tu propia copia en Drive y ejecútalo de principio a fin.
-3. Cambia algo: un orden del modelo, el tamaño de la ventana, la fecha de corte. Observa qué ocurre con el resultado.
-4. Repite el cuaderno con tu serie.
-5. Resuelve los ejercicios y compáralos con el [apéndice E](../apendices/e-soluciones-ejercicios.md).
-
-## Convenciones del libro
-
-- **Notación.** Se resume en el [apéndice A](../apendices/a-notacion.md).
-- **Términos en inglés.** Se usa el término en español y, cuando ayuda, el inglés en cursiva. El [apéndice D](../apendices/d-glosario.md) reúne el glosario.
-- **Citas.** Aparecen en el texto como autor y año, con las referencias al final de cada capítulo.
-- **Recuadros.** Los de *nota* aclaran un punto; los de *advertencia* señalan un error frecuente o una condición en la que el método deja de ser confiable.
-- **Números.** El punto separa decimales y la coma separa miles: 1,250.75.
-
-```{admonition} Declaración de asistencia de IA
-:class: note
-Este libro y su repositorio son elaborados con **asistencia de inteligencia artificial**, bajo la autoría, dirección académica, revisión y responsabilidad del Mtro. Pablo Sánchez (Universidad de Guadalajara).
-```
+No se tratan los modelos con varias series a la vez (VAR, cointegración), la volatilidad estocástica, los procesos en tiempo continuo ni las redes neuronales. El [apéndice F](../apendices/f-lecturas-opcionales.md) sugiere lecturas para continuar.

@@ -29,4 +29,3 @@ title: "F. Lecturas opcionales"
 - {cite:t}`hainaut2022continuous`: procesos en tiempo continuo. Nivel avanzado.
 - {cite:t}`kristjanpoller2025incorporating`: ideas causales para pronosticar.
 - {cite:t}`funcas2023analisis`: aplicaciones de datos masivos en finanzas.
-- *Machine Learning Causal. Una visión para Finanzas*, del Dr. Raúl Vladimir Gómez Díaz, en [rvgomezdiaz.github.io/mlcausal](https://rvgomezdiaz.github.io/mlcausal/): la diferencia entre predecir e intervenir, que este libro no aborda.

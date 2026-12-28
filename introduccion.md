@@ -8,7 +8,7 @@ Una empresa mexicana debe pagar dos millones de dólares cada mes. Su presupuest
 
 La respuesta honesta es que nadie lo sabe. Parece una mala noticia, pero no deja al director con las manos vacías. Con la historia de la serie se puede decir algo más útil: que ocho de cada diez veces el dólar quedaría dentro de cierto rango, cuánto costaría cada extremo de ese rango y a partir de qué línea conviene actuar. La primera pregunta pedía una adivinanza. La segunda respuesta permite **decidir**.
 
-Este libro trata de ese cambio de pregunta. Su propósito es enseñar a leer una serie financiera, a pronosticarla sin prometer de más y a convertir el resultado en una recomendación que alguien pueda ejecutar.
+De ese cambio de pregunta se ocupa el libro: de leer una serie financiera, pronosticarla sin prometer de más y convertir el resultado en una recomendación que alguien pueda ejecutar.
 
 ## Preguntas financieras que dependen del tiempo
 
@@ -33,15 +33,15 @@ Estas preguntas comparten tres rasgos:
 
 Muchos análisis se quedan en el primer paso y se presentan como si fueran el tercero. El libro avanza en ese orden para que cada paso se gane.
 
-Hay además un cuarto verbo que este libro **no** cubre: *intervenir*. Saber qué pasaría con las ventas si se bajara el precio es una pregunta causal, y un modelo de series de tiempo no la contesta por predecir bien. Ese es el tema de *Machine Learning Causal* {cite:p}`gomezdiaz2026ml`.
+Hay además un cuarto verbo que este libro **no** cubre: *intervenir*. Saber qué pasaría con las ventas si se bajara el precio es una pregunta causal, y un modelo de series de tiempo no la contesta por predecir bien. Hacen falta otros métodos, con sus propios supuestos.
 
-## La tesis del libro
+## La regla de la casa
 
-La tesis se enuncia en una línea:
+Si hubiera que quedarse con una sola frase del libro, sería esta:
 
 > **Un pronóstico vale por la decisión que mejora, no por lo complicado del modelo.**
 
-De ella se desprenden tres reglas que aparecen una y otra vez:
+En la práctica significa tres cosas:
 
 - **Primero la referencia simple.** Todo modelo compite contra el pronóstico ingenuo. Si no lo supera con claridad, se usa el ingenuo y se dice por qué.
 - **Siempre fuera de muestra.** El pasado entrena y el futuro examina. Nunca al revés.
@@ -56,40 +56,27 @@ De ella se desprenden tres reglas que aparecen una y otra vez:
 | **Medir el riesgo** | ¿Qué tan bruscos pueden ser los movimientos? | **Mucho**, incluso cuando no se puede anticipar la dirección |
 | **Recomendar** | ¿Qué conviene hacer? | Nada por sí solo: hacen falta costos, límites y responsables |
 
-### Dos errores que conviene evitar
+### Dos frases que vas a oír
 
 1. **«El modelo se ajusta muy bien, así que pronostica bien».** Son cosas distintas, y el capítulo 10 enseña a separarlas.
 2. **«El pronóstico falló, así que el modelo no sirve».** Un rango de 80 % *debe* fallar dos de cada diez veces. Lo preocupante sería que fallara mucho más, o que nunca fallara.
 
-## Mapa del libro y del proyecto
+## Un caso para todo el libro
 
-| Parte | Pregunta guía | Capítulos | Al terminar sabrás… |
-|---|---|---|---|
-| **I. Fundamentos y diagnóstico** | ¿Qué hace esta serie? | 1 a 6 | Reconocer tendencia, temporada, quiebres y atípicos, y preparar los datos sin hacer trampa |
-| **II. Pronóstico con ARIMA y ETS** | ¿Qué es probable que siga? | 7 a 12 | Construir dos familias de modelos, compararlas y elegir con evidencia |
-| **III. Volatilidad y alertas** | ¿Qué tan brusco puede ser? | 13 a 18 | Medir el riesgo, estimar un GARCH y diseñar un semáforo con responsables |
-| **IV. Integración y comunicación** | ¿Y con esto qué se decide? | 19 a 22 | Defender una recomendación ante un comité y respaldarla con un anexo |
+La empresa de los dos millones de dólares regresa varias veces. Su tipo de cambio se diagnostica en la primera parte, se le mide el riesgo en la tercera y llega al comité en la cuarta. La segunda parte cambia de escenario y trabaja con las ventas mensuales de una armadora, porque ahí sí hay una temporada que pronosticar.
 
-Cada parte cierra con una *Aplicación Financiera*, un cuaderno donde se practica lo aprendido. El apartado [Cómo usar este libro](preliminar/como-usar-este-libro.md) detalla las rutas de lectura, y [Datos y software](preliminar/datos-y-software.md) explica cómo trabajar en Google Colab.
+| Pregunta | Dónde se contesta | Qué se produce |
+|---|---|---|
+| ¿Qué hace esta serie? | Parte I, capítulos 1 a 6 | Un informe de diagnóstico |
+| ¿Qué es probable que siga? | Parte II, capítulos 7 a 12 | Un reporte que compara modelos |
+| ¿Qué tan brusco puede ser? | Parte III, capítulos 13 a 18 | Una nota con umbrales y responsables |
+| ¿Y con esto qué se decide? | Parte IV, capítulos 19 a 22 | Una recomendación ante un comité |
 
-### El proyecto
+Lo mejor es recorrer ese camino con una serie propia. Las cuatro entregas, puestas una detrás de otra, forman un análisis completo. Las rutas de lectura están en [Cómo usar este libro](preliminar/como-usar-este-libro.md) y lo necesario para ejecutar el código, en [Datos y software](preliminar/datos-y-software.md).
 
-A lo largo del libro se desarrolla un **único proyecto** propio, que empieza con una serie y termina con una decisión:
-
-1. **Serie y decisión:** qué se mide y quién usará la respuesta.
-2. **Diagnóstico:** qué rasgos tiene y qué riesgos presenta (capítulo 6).
-3. **Pronóstico:** qué modelo gana fuera de muestra y por cuánto (capítulo 12).
-4. **Riesgo:** qué volatilidad se espera y cuándo suena la alarma (capítulo 18).
-5. **Recomendación:** qué se propone, en una página y ante un comité (capítulo 22).
-
-```{admonition} Antes de pasar al capítulo 1
+```{admonition} Tu turno
 :class: tip
-Escribe en una sola frase tu proyecto, con esta forma: «Voy a analizar **[serie]** para que **[persona]** pueda decidir **[acción]**». Por ejemplo: «Voy a analizar el tipo de cambio para que la tesorera pueda decidir qué parte de los pagos en dólares cubrir».
+Elige una serie que te interese y completa esta oración: «Voy a analizar **[serie]** para que **[persona]** pueda decidir **[acción]**». Por ejemplo: «Voy a analizar el tipo de cambio para que la tesorera pueda decidir qué parte de los pagos en dólares cubrir».
 
-Si no logras llenar la tercera parte, busca otra serie. La irás afinando con cada capítulo.
-```
-
-```{admonition} Declaración de asistencia de IA
-:class: note
-Este libro y su repositorio son elaborados con **asistencia de inteligencia artificial**, bajo la autoría, dirección académica, revisión y responsabilidad del Mtro. Pablo Sánchez (Universidad de Guadalajara).
+Si no logras llenar el tercer espacio, cambia de serie: un pronóstico sin decisión no tiene a quién servirle.
 ```
